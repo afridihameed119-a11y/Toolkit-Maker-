@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>HAMEED ULLAH GENERATOR · CINEMATIC TOOLKIT</title>
+    <!-- FONTS: keep opulent, add cosmic vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Great+Vibes&family=Lobster&family=Pacifico&family=Dancing+Script:wght@400;700&family=Satisfy&family=Bebas+Neue&family=Alfa+Slab+One&family=Bungee&family=Righteous&family=Abril+Fatface&family=Fascinate&family=Monoton&family=Press+Start+2P&family=Permanent+Marker&family=Sacramento&family=Caveat:wght@400;700&family=Indie+Flower&family=Shadows+Into+Light&family=Architects+Daughter&family=Gloria+Hallelujah&family=Patrick+Hand&family=Comic+Neue:wght@400;700&family=Comfortaa:wght@400;700&family=Quicksand:wght@400;700&family=Montserrat:wght@400;700;900&family=Raleway:wght@400;700;900&family=Poppins:wght@400;700;900&family=Roboto:wght@400;700;900&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&family=Nunito:wght@400;700;900&family=Source+Sans+3:wght@400;700;900&family=Inter:wght@400;700;900&family=Oswald:wght@400;700&family=Merriweather:wght@400;700;900&family=PT+Sans:wght@400;700&family=Ubuntu:wght@400;700&family=Fira+Sans:wght@400;700&family=Rubik:wght@400;700;900&family=Work+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --nebulapink: #b300ff;
+            --nebulablue: #4d00ff;
+            --gold: #ffb3ff;
+            --accent-glow: #c77dff;
+            --deep: #0d0015;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: radial-gradient(ellipse at 30% 30%, #2b0040, #0a0010 60%, #000000);
+            color: #f0e6ff;
+            min-height: 100vh;
+            padding: 12px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* HAMEED ULLAH CLOUDS */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(180, 3, 255, 0.2) 0%, transparent 35%),
+                radial-gradient(circle at 90% 70%, rgba(100, 0, 200, 0.3) 0%, transparent 45%),
+                radial-gradient(circle at 40% 80%, #7700ff22 0%, transparent 50%),
+                repeating-linear-gradient(45deg, #00000022 0px, #00000022 20px, #33006611 20px, #33006611 40px);
+            z-index: -2;
+            animation: nebulaDrift 22s infinite alternate ease-in-out;
+        }
+
+        @keyframes nebulaDrift {
+            0% { opacity: 0.5; filter: hue-rotate(-10deg); }
+            100% { opacity: 1; filter: hue-rotate(15deg); }
+        }
+
+        #stars-container {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #e0b3ff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #d9b3ff, 0 0 25px #bf7fff;
+            animation: twinkleStar 4s infinite alternate, slowDrift 35s infinite linear;
+        }
+        @keyframes twinkleStar {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.5); }
+        }
+        @keyframes slowDrift {
+            from { transform: translateX(0) translateY(0); }
+            to { transform: translateX(120px) translateY(80px); }
+        }
+
+        .shooting-star {
+            position: fixed;
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffffff, #cc99ff, transparent);
+            filter: drop-shadow(0 0 20px #d9b3ff);
+            animation: shootCosmic 6s infinite;
+            opacity: 0;
+        }
+        @keyframes shootCosmic {
+            0% { transform: translateX(-300px) translateY(-100px) rotate(15deg); opacity: 0; }
+            10% { opacity: 1; }
+            30% { opacity: 0.6; }
+            100% { transform: translateX(calc(100vw + 300px)) translateY(400px) rotate(20deg); opacity: 0; }
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #f2d9ff, #d9b3ff, #bf7fff, #d9b3ff, #f2d9ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin: 15px 0 5px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: titleRave 6s infinite;
+            text-shadow: 0 0 25px #cc99ff;
+        }
+        @keyframes titleRave {
+            0% { background-position: 0% 50%; filter: drop-shadow(0 0 5px #bf7fff); }
+            50% { background-position: 100% 50%; filter: drop-shadow(0 0 30px #f2d9ff); }
+            100% { background-position: 0% 50%; filter: drop-shadow(0 0 5px #bf7fff); }
+        }
+
+        .premium-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 30px;
+            background: rgba(170, 0, 255, 0.25);
+            border: 1.5px solid #cc99ff;
+            border-radius: 60px;
+            font-size: 1rem;
+            color: #f2d9ff;
+            font-family: 'Orbitron', sans-serif;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 40px #cc99ff;
+            margin: 15px auto;
+            width: fit-content;
+        }
+
+        .container {
+            max-width: 560px;
+            margin: 20px auto 40px;
+            background: rgba(16, 0, 25, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid #a64dff;
+            border-radius: 40px;
+            padding: 25px 20px 30px;
+            box-shadow: 0 0 80px #b84dff, inset 0 0 20px #a64dff66;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: #e6ccff;
+            text-align: left;
+            margin: 25px 0 15px 5px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            border-left: 5px solid #cc99ff;
+            padding-left: 15px;
+            text-shadow: 0 0 10px #bf7fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px 20px;
+            margin-bottom: 15px;
+            background: rgba(10, 0, 20, 0.7);
+            border: 1px solid #a64dff;
+            border-radius: 40px;
+            color: white;
+            font-size: 1rem;
+            backdrop-filter: blur(5px);
+            transition: 0.2s;
+        }
+        input:focus, select:focus {
+            border-color: #f2d9ff;
+            box-shadow: 0 0 25px #cc99ff, inset 0 0 10px black;
+            outline: none;
+        }
+
+        .tool-card {
+            background: rgba(30, 0, 50, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 22px;
+            border-radius: 40px;
+            margin-bottom: 18px;
+            border: 1px solid #b366ff;
+            position: relative;
+            transition: 0.3s;
+        }
+        .tool-card:hover {
+            border-color: #f2d9ff;
+            box-shadow: 0 0 40px #cc99ff;
+            transform: scale(1.01);
+        }
+
+        .del-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #ff4da6;
+            color: black;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff80bf;
+        }
+
+        .icon-input-wrapper {
+            position: relative;
+            display: block;
+        }
+        .icon-picker-btn {
+            position: absolute;
+            right: 10px;
+            top: 8px;
+            background: #b366ff;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 40px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px #d9b3ff;
+        }
+
+        .gen-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #b84dff, #e6b3ff, #b366ff);
+            border: none;
+            border-radius: 60px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #0d0015;
+            cursor: pointer;
+            margin-top: 25px;
+            box-shadow: 0 0 70px #d9b3ff;
+            text-transform: uppercase;
+            animation: btnGlow 2s infinite;
+        }
+        @keyframes btnGlow {
+            0% { box-shadow: 0 0 40px #b84dff; }
+            50% { box-shadow: 0 0 90px #f2d9ff; }
+            100% { box-shadow: 0 0 40px #b84dff; }
+        }
+
+        .status-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .status-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 15px;
+            border-radius: 60px;
+            background: rgba(0,0,0,0.4);
+            border: 2px solid;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+            transition: 0.2s;
+            backdrop-filter: blur(10px);
+        }
+        .status-btn.active { border-color: #39ff14; color: #b0ff9e; box-shadow: 0 0 35px #39ff14; }
+        .status-btn.premium { border-color: #ffd966; color: #ffd966; box-shadow: 0 0 35px #ffd966; }
+        .status-btn.new { border-color: #4dd0ff; color: #9be0ff; box-shadow: 0 0 35px #4dd0ff; }
+
+        .action-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        .action-btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 60px;
+            border: none;
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .btn-run { background: #aa00ff; color: white; box-shadow: 0 0 50px #cc80ff; }
+        .btn-copy { background: #ff66b2; color: black; box-shadow: 0 0 50px #ffb3d9; }
+        .btn-dl { background: #00ccaa; color: black; box-shadow: 0 0 50px #88ffee; }
+
+        #loader {
+            display: none;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .spinner {
+            width: 70px; height: 70px;
+            border: 5px solid #b84dff33;
+            border-top: 5px solid #f2d9ff;
+            border-radius: 50%;
+            animation: spin 1s infinite;
+            margin: 0 auto 15px;
+        }
+        @keyframes spin { to{ transform: rotate(360deg); } }
+
+        #output-section { display: none; margin-top: 30px; }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            width: 70px; height: 70px;
+            background: linear-gradient(135deg, #b300ff, #4d1aff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 0 60px #b84dff;
+            z-index: 10000;
+            animation: pulseWA 2s infinite;
+        }
+        @keyframes pulseWA { 0%{box-shadow:0 0 30px #cc99ff} 50%{box-shadow:0 0 80px #f2d9ff} }
+
+        #iconPickerModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20,0,30,0.98);
+            backdrop-filter: blur(15px);
+            z-index: 20000;
+            padding: 20px;
+        }
+        #iconPickerModal.show { display: block; }
+        .icon-picker-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: #1a002b;
+            border: 3px solid #cc99ff;
+            border-radius: 60px;
+            padding: 30px;
+        }
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(70px,1fr));
+            gap: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .icon-item {
+            background: #2d0040;
+            border-radius: 30px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #a64dff;
+        }
+        .icon-item i { font-size: 2.2rem; color: #d9b3ff; }
+        .icon-item:hover { background: #5f2a82; }
+
+        #toast {
+            visibility: hidden;
+            min-width: 280px;
+            background: #1a002b;
+            border: 2px solid #cc99ff;
+            color: #f2d9ff;
+            border-radius: 60px;
+            padding: 18px 25px;
+            position: fixed;
+            z-index: 30000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-weight: bold;
+            box-shadow: 0 0 60px #cc99ff;
+        }
+        #toast.show { visibility: visible; animation: toastFade 0.3s; }
+        @keyframes toastFade { from{opacity:0;bottom:0} to{opacity:1;bottom:30px} }
+    </style>
+</head>
+<body>
+    <div id="stars-container"></div>
+    <h1>HAMEED ULLAH TOOLKIT MAKER</h1>
+    <div class="premium-badge"><i class="fas fa-crown"></i> CINEMATIC TOOLKIT <i class="fas fa-crown"></i></div>
+
+    <div class="container">
+        <div class="status-buttons">
+            <button class="status-btn active" onclick="setStatus(this,'active')"><i class="fas fa-check-circle"></i> ACTIVE</button>
+            <button class="status-btn premium" onclick="setStatus(this,'premium')"><i class="fas fa-gem"></i> PREMIUM</button>
+            <button class="status-btn new" onclick="setStatus(this,'new')"><i class="fas fa-sparkles"></i> NEW</button>
+        </div>
+
+        <div class="section-title"><i class="fas fa-palette"></i> 1. BRANDING</div>
+        <input type="text" id="tkTitle" placeholder="Main Title" value="HAMEED ULLAH">
+        <input type="text" id="tkSub" placeholder="Subtitle" value="Cosmic Toolkit">
+        <!-- WhatsApp link field: default value updated to https://whatsapp.com/channel/0029Vb7v80n72WTshGXMjm2x -->
+        <input type="text" id="tkWa" placeholder="WhatsApp Channel Link (optional)" value="https://whatsapp.com/channel/0029Vb7v80n72WTshGXMjm2x">
+
+        <div class="section-title"><i class="fas fa-tools"></i> 2. TOOLS</div>
+        <div id="toolList">
+            <div class="tool-card">
+                <span class="del-btn" onclick="removeTool(this)"><i class="fas fa-times"></i></span>
+                <input type="text" class="tool-name" value="Hameed Ullah Scan" placeholder="Tool Name">
+                <input type="text" class="tool-url" value="https://example.com" placeholder="URL">
+                <div class="icon-input-wrapper">
+                    <input type="text" class="tool-icon" value="fa-star" placeholder="Icon">
+                    <button class="icon-picker-btn" onclick="openIconPicker(this.previousElementSibling)"><i class="fas fa-icons"></i> PICK</button>
+                </div>
+            </div>
+        </div>
+        <button class="add-tool-btn" onclick="addTool()" style="background:none; border:2px dashed #b366ff; border-radius:60px; padding:14px; color:#d9b3ff; width:100%;"><i class="fas fa-plus"></i> ADD TOOL</button>
+
+        <div class="section-title"><i class="fas fa-swatchbook"></i> 3. VISUALS</div>
+        <select id="tkColor">
+            <option value="#b300ff">Hameed Ullah Purple</option>
+            <option value="#4d00ff">Deep Blue</option>
+            <option value="#ff4dff">Hot Pink</option>
+            <option value="#39ff14">Neon Green</option>
+            <option value="#ffd966">Cosmic Gold</option>
+        </select>
+
+        <select id="tkFont">
+            <optgroup label="COSMIC">
+                <option value="'Cinzel'">Cinzel (Royal)</option>
+                <option value="'Orbitron'">Orbitron (Tech)</option>
+                <option value="'Rajdhani'">Rajdhani (Sharp)</option>
+                <option value="'Playfair Display'">Playfair</option>
+            </optgroup>
+        </select>
+
+        <select id="tkBgAnim">
+            <optgroup label="✨ HAMEED ULLAH ANIMATIONS">
+                <option value="galaxy">Galaxy Spiral</option>
+                <option value="vortex">Vortex</option>
+                <option value="aurora">Aurora</option>
+                <option value="quantum">Quantum Field</option>
+                <option value="neurons">Neural Network</option>
+                <option value="plasma">Plasma</option>
+                <option value="fireworks">Fireworks</option>
+                <option value="blackhole">Black Hole</option>
+                <option value="meteor">Meteor Shower</option>
+                <option value="dna">DNA Helix</option>
+            </optgroup>
+        </select>
+
+        <div class="section-title"><i class="fas fa-lock"></i> 4. SECURITY</div>
+        <input type="text" id="tkPass" placeholder="Password (optional)">
+        <input type="text" id="tkBuyLink" placeholder="Buy Key Link">
+
+        <div class="section-title"><i class="fas fa-comment-dots"></i> 5. DIALOG</div>
+        <input type="text" id="dialogHeader" placeholder="Header" value="Join Cosmic">
+        <input type="text" id="dialogMessage" placeholder="Message" value="Access exclusive tools">
+        <input type="text" id="dialogUrl" placeholder="URL" value="https://example.com">
+        <input type="text" id="dialogFollowBtn" placeholder="Follow btn" value="Follow">
+        <input type="text" id="dialogCloseBtn" placeholder="Close btn" value="Later">
+
+        <div class="section-title"><i class="fas fa-feather"></i> 6. FOOTER</div>
+        <input type="text" id="tkFooter" placeholder="Footer" value="Created By HAMEED ULLAH">
+
+        <button class="gen-btn" onclick="startGeneration()"><i class="fas fa-magic"></i> GENERATE AMAZING TOOLKIT</button>
+
+        <div id="loader"><div class="spinner"></div><div class="loader-text">SUMMONING HAMEED ULLAH...</div></div>
+        <div id="output-section">
+            <div class="action-group">
+                <button class="action-btn btn-run" onclick="runCode()"><i class="fas fa-play"></i> RUN</button>
+                <button class="action-btn btn-copy" onclick="copyCode()"><i class="fas fa-copy"></i> COPY</button>
+                <button class="action-btn btn-dl" onclick="downloadCode()"><i class="fas fa-download"></i> DOWNLOAD</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed WhatsApp button as per requirement (the clickable contact button) -->
+    <a href="https://whatsapp.com/channel/0029Vb7v80n72WTshGXMjm2x" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+    <div id="toast"></div>
+
+    <div id="iconPickerModal">
+        <div class="icon-picker-container">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <h2 style="color:#d9b3ff"><i class="fas
